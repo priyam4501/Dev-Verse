@@ -858,7 +858,7 @@ main {
 
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 4.5vw, 4.35rem);
+  font-size: clamp(2rem, 3.8vw, 3.85rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.035em;
