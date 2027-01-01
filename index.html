@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyam Singh — Dev-Verse | Full Stack &amp; Product Engineer</title>
+  <meta name="description" content="Explore Priyam Singh's Dev-Verse: Full Stack & Product Engineer architecting resilient Spring Boot, Ruby on Rails, and React/Angular systems." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090b'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff4d1c' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='bold' fill='%23f4f2ed' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Spatial 3D Dev-Verse Canvas & Atmospheric Overlays -->
+  <canvas id="devverse-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Reticle -->
+  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Airlock Entry Preloader -->
+  <div class="airlock" id="airlock" aria-hidden="true">
+    <div class="airlock-top">
+      <span>PRIYAM.SYS // DEV-VERSE</span>
+      <span>28.6139° N, 77.2090° E</span>
+    </div>
+    <div class="airlock-center">
+      <span class="airlock-log" id="airlock-log">INITIALIZING SPATIAL TELEMETRY...</span>
+      <div class="airlock-percent" id="airlock-percent">00%</div>
+      <div class="airlock-bar"><div class="airlock-bar-fill" id="airlock-bar-fill"></div></div>
+    </div>
+    <div class="airlock-bottom">
+      <span>JAVA · SPRING BOOT · RAILS · REACT</span>
+      <span>SECTOR CALIBRATION</span>
+    </div>
+  </div>
+
+  <!-- Persistent Orbital HUD Navigation -->
+  <header class="hud-nav" role="banner">
+    <a href="#origin" class="hud-brand" aria-label="Priyam Singh Dev-Verse Home">
+      <span class="hud-mark">PS</span>
+      <span class="hud-identity">
+        <span class="hud-name">Priyam Singh</span>
+        <span class="hud-sector" id="hud-sector-readout">SEC-00 // ORIGIN</span>
+      </span>
+    </a>
+
+    <nav class="hud-links" aria-label="Primary Navigation">
+      <a href="#manifesto" class="hud-link" data-sector="manifesto">01.Manifesto</a>
+      <a href="#artifacts" class="hud-link" data-sector="artifacts">02.Artifacts</a>
+      <a href="#systems" class="hud-link" data-sector="systems">03.Systems</a>
+      <a href="#orbit" class="hud-link" data-sector="orbit">04.Orbit</a>
+      <a href="#transmit" class="hud-link" data-sector="transmit">05.Transmit</a>
+    </nav>
+
+    <div class="hud-actions">
+      <button type="button" class="hud-warp-btn" id="warp-toggle" aria-pressed="false" title="Toggle Warp Velocity">
+        WARP: STD
+      </button>
+      <button type="button" class="hud-cmd-btn" id="cmd-trigger" aria-label="Open Command Palette">
+        <span>CMD</span>
+        <span class="hud-kbd">⌘K</span>
+      </button>
+      <button type="button" class="hud-mobile-toggle" id="mobile-nav-btn" aria-label="Open Navigation Menu">
+        MENU
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-Edge Orbital Depth Rail -->
+  <aside class="depth-rail" aria-label="Sector Progress">
+    <a href="#origin" class="depth-pip is-active" data-pip="origin"><span class="depth-pip-label">00 ORIGIN</span><span class="depth-pip-bar"></span></a>
+    <a href="#manifesto" class="depth-pip" data-pip="manifesto"><span class="depth-pip-label">01 MANIFESTO</span><span class="depth-pip-bar"></span></a>
+    <a href="#artifacts" class="depth-pip" data-pip="artifacts"><span class="depth-pip-label">02 ARTIFACTS</span><span class="depth-pip-bar"></span></a>
+    <a href="#systems" class="depth-pip" data-pip="systems"><span class="depth-pip-label">03 SYSTEMS</span><span class="depth-pip-bar"></span></a>
+    <a href="#orbit" class="depth-pip" data-pip="orbit"><span class="depth-pip-label">04 ORBIT</span><span class="depth-pip-bar"></span></a>
+    <a href="#transmit" class="depth-pip" data-pip="transmit"><span class="depth-pip-label">05 TRANSMIT</span><span class="depth-pip-bar"></span></a>
+  </aside>
+
+  <main>
+    <!-- ================================================================
+         SECTOR 00: ORIGIN (HERO)
+         ================================================================ -->
+    <section id="origin" class="sector hero" data-sector-name="SEC-00 // ORIGIN">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-coord-line">
+            <span class="accent-bar"></span>
+            <span class="scramble-text" data-text="FULL STACK & PRODUCT ENGINEER // NEW DELHI">FULL STACK &amp; PRODUCT ENGINEER // NEW DELHI</span>
+          </div>
+
+          <h1 class="hero-headline">
+            <span class="line-mask"><span class="line-mask-inner">SYSTEMS THAT</span></span>
+            <span class="line-mask"><span class="line-mask-inner"><span class="accent-word">SCALE.</span> INTERFACES</span></span>
+            <span class="line-mask"><span class="line-mask-inner">THAT BREATHE.</span></span>
+          </h1>
+
+          <p class="hero-lead">
+            Welcome to the <strong>Dev-Verse of Priyam Singh</strong> — where backend rigor meets tactile product craft.
+            Currently engineering commerce workflows at <strong>Twirll</strong>, building fault-tolerant
+            <strong>Java / Spring Boot</strong> APIs, <strong>Ruby on Rails</strong> engines, and fluid <strong>React &amp; Angular</strong> experiences.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#artifacts" class="btn-primary magnetic" id="hero-explore-btn">
+              <span>Enter the Archive</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#transmit" class="btn-secondary magnetic" id="hero-contact-btn">
+              <span>Initiate Transmission</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry reveal" aria-label="Live Engineer Telemetry">
+          <div class="telemetry-header">
+            <span>SYS.TELEMETRY // PRIYAM</span>
+            <span class="telemetry-live">● ACTIVE ORBIT</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-key">Current Role</span>
+            <span class="telemetry-val">Product Engineer @ Twirll</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-key">Core Stack</span>
+            <span class="telemetry-val">Java · Spring · Rails · React</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-key">Architecture</span>
+            <span class="telemetry-val">REST · JWT · HLD/LLD · SQL</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-key">Credentials</span>
+            <span class="telemetry-val">MCA (8.29 CGPA) · AKTU</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-key">Coordinates</span>
+            <span class="telemetry-val">New Delhi, India</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-footer">
+        <div class="scroll-cue">
+          <span class="scroll-cue-line"></span>
+          <span>Scroll to traverse sectors</span>
+        </div>
+        <span>Press ⌘K / Ctrl+K for Command Jump</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTOR 01: MANIFESTO & ENGINEERING PHILOSOPHY
+         ================================================================ -->
+    <section id="manifesto" class="sector" data-sector-name="SEC-01 // MANIFESTO">
+      <div class="sector-header reveal">
+        <div>
+          <span class="sector-kicker">01 // Engineering Philosophy</span>
+          <h2 class="sector-title">Built from First Principles</h2>
+        </div>
+        <p class="sector-meta">
+          Bridging thread-safe distributed backends with zero-friction user interfaces.
+        </p>
+      </div>
+
+      <div class="manifesto-grid">
+        <figure class="monolith-frame reveal">
+          <img src="./assets/images/manifesto-monolith.jpg" alt="Obsidian architectural monolith representing precision systems engineering" loading="lazy" />
+          <figcaption class="monolith-caption">
+            <span>FIG 01 // THE MONOLITH</span>
+            <span>PRECISION · RESILIENCE</span>
+          </figcaption>
+        </figure>
+
+        <div class="reveal">
+          <p class="manifesto-statement">
+            Great software feels effortless on the surface because every invariant is enforced underneath.
+          </p>
+          <p class="manifesto-body">
+            From designing middleware rate limiters that survive concurrent traffic spikes to untangling multi-level
+            commerce catalog hierarchies into a single intuitive modal, I build systems end-to-end. Every API contract,
+            SQL join, and UI state transition is treated as a single cohesive architecture.
+          </p>
+
+          <div class="arch-tabs" role="tablist" aria-label="Architecture Principles">
+            <button type="button" class="arch-tab is-active" role="tab" aria-selected="true" data-arch="concurrency">01 // Concurrency</button>
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="integrity">02 // Data Integrity</button>
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="craft">03 // Product Craft</button>
+          </div>
+
+          <div class="arch-terminal" aria-live="polite">
+            <div class="arch-terminal-bar">
+              <span id="arch-filename">RateLimitInterceptor.java</span>
+              <span>SPRING BOOT · THREAD-SAFE</span>
+            </div>
+            <pre class="arch-code" id="arch-code-view"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTOR 02: ARTIFACTS (FLAGSHIP PROJECTS)
+         ================================================================ -->
+    <section id="artifacts" class="sector" data-sector-name="SEC-02 // ARTIFACTS">
+      <div class="sector-header reveal">
+        <div>
+          <span class="sector-kicker">02 // Selected Artifacts</span>
+          <h2 class="sector-title">Shipped in the Dev-Verse</h2>
+        </div>
+        <p class="sector-meta">
+          Production modules and full-stack platforms engineered for concurrency, clarity, and scale.
+        </p>
+      </div>
+
+      <div class="artifacts-list">
+        <!-- Artifact 01: RateCraft -->
+        <article class="artifact-card reveal">
+          <div class="artifact-visual" data-open-project="ratecraft" tabindex="0" role="button" aria-label="Inspect RateCraft architecture">
+            <img src="./assets/images/chronos-os.jpg" alt="RateCraft orbital traffic topology and API quota visualization" loading="lazy" />
+            <span class="artifact-overlay-tag">MIDDLEWARE · CONCURRENCY</span>
+          </div>
+          <div class="artifact-info">
+            <span class="artifact-index">ARTIFACT // 001</span>
+            <h3 class="artifact-title">RateCraft — API Rate Limiter</h3>
+            <p class="artifact-subtitle">Configurable Per-Client Quota Enforcement Platform</p>
+            <p class="artifact-desc">
+              A middleware-based API protection layer that intercepts inbound requests before they hit downstream
+              business services. Maintains thread-safe in-memory counters under high-volume concurrent traffic and
+              embeds live quota telemetry directly into HTTP response headers.
+            </p>
+            <div class="artifact-metrics">
+              <div>
+                <div class="metric-label">Concurrency Model</div>
+                <div class="metric-value">Thread-Safe In-Memory</div>
+              </div>
+              <div>
+                <div class="metric-label">Client Telemetry</div>
+                <div class="metric-value">Live Header Quotas</div>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="stack-tag">Java</span>
+              <span class="stack-tag">Spring Boot</span>
+              <span class="stack-tag">PostgreSQL</span>
+              <span class="stack-tag">React</span>
+            </div>
+            <div class="artifact-actions">
+              <button type="button" class="btn-primary magnetic" data-open-project="ratecraft">
+                <span>Inspect Architecture</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <a href="https://github.com/priyam4501" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artifact 02: FinGuard -->
+        <article class="artifact-card is-reversed reveal">
+          <div class="artifact-visual" data-open-project="finguard" tabindex="0" role="button" aria-label="Inspect FinGuard architecture">
+            <img src="./assets/images/solaris-ide.jpg" alt="FinGuard precision prism representing balance minimization" loading="lazy" />
+            <span class="artifact-overlay-tag">FINTECH · GRAPH ALGORITHM</span>
+          </div>
+          <div class="artifact-info">
+            <span class="artifact-index">ARTIFACT // 002</span>
+            <h3 class="artifact-title">FinGuard — Group Expense Splitter</h3>
+            <p class="artifact-subtitle">Minimum-Transaction Settlement Engine</p>
+            <p class="artifact-desc">
+              A full-stack expense management platform backed by a normalized relational schema and a balance
+              minimization algorithm that computes net member balances and reduces group debts to the absolute
+              minimum number of settlement transactions, secured end-to-end with JWT.
+            </p>
+            <div class="artifact-metrics">
+              <div>
+                <div class="metric-label">Query Optimization</div>
+                <div class="metric-value">Single-Pass SQL Joins</div>
+              </div>
+              <div>
+                <div class="metric-label">Security Layer</div>
+                <div class="metric-value">JWT Auth &amp; RBAC</div>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="stack-tag">Spring Boot</span>
+              <span class="stack-tag">Hibernate</span>
+              <span class="stack-tag">PostgreSQL</span>
+              <span class="stack-tag">React</span>
+              <span class="stack-tag">JWT</span>
+            </div>
+            <div class="artifact-actions">
+              <button type="button" class="btn-primary magnetic" data-open-project="finguard">
+                <span>Inspect Architecture</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <a href="https://github.com/priyam4501" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artifact 03: Twirll Manage Modifier Module -->
+        <article class="artifact-card reveal">
+          <div class="artifact-visual" data-open-project="twirll" tabindex="0" role="button" aria-label="Inspect Twirll Modifier Module">
+            <img src="./assets/images/aether-engine.jpg" alt="Twirll Modifier Engine tactile control console" loading="lazy" />
+            <span class="artifact-overlay-tag">PRODUCTION · COMMERCE UX</span>
+          </div>
+          <div class="artifact-info">
+            <span class="artifact-index">ARTIFACT // 003</span>
+            <h3 class="artifact-title">Manage Modifier Module</h3>
+            <p class="artifact-subtitle">Multi-Level Catalog, Item &amp; Variant Orchestration @ Twirll</p>
+            <p class="artifact-desc">
+              Re-engineered a complex merchant workflow into a self-serve centralized assignment modal. Users compose
+              modifiers and options, dynamically select across catalogs, items, and variants, and atomically commit
+              synchronized multi-API updates with zero friction.
+            </p>
+            <div class="artifact-metrics">
+              <div>
+                <div class="metric-label">API Pipeline</div>
+                <div class="metric-value">Synchronized Multi-Call</div>
+              </div>
+              <div>
+                <div class="metric-label">Impact</div>
+                <div class="metric-value">Higher Module Adoption</div>
+              </div>
+            </div>
+            <div class="stack-row">
+              <span class="stack-tag">Ruby on Rails</span>
+              <span class="stack-tag">jQuery</span>
+              <span class="stack-tag">RESTful APIs</span>
+              <span class="stack-tag">System UX</span>
+            </div>
+            <div class="artifact-actions">
+              <button type="button" class="btn-primary magnetic" data-open-project="twirll">
+                <span>Inspect Architecture</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTOR 03: SYSTEMS & STACK MATRIX
+         ================================================================ -->
+    <section id="systems" class="sector" data-sector-name="SEC-03 // SYSTEMS">
+      <div class="sector-header reveal">
+        <div>
+          <span class="sector-kicker">03 // Technical Matrix</span>
+          <h2 class="sector-title">Capabilities Constellation</h2>
+        </div>
+        <p class="sector-meta">
+          Filter by engineering domain to inspect Priyam's production toolkit.
+        </p>
+      </div>
+
+      <div class="systems-controls reveal" role="group" aria-label="Filter technical skills by domain">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Systems</button>
+        <button type="button" class="filter-btn" data-filter="backend">Backend</button>
+        <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+        <button type="button" class="filter-btn" data-filter="design">System Design</button>
+        <button type="button" class="filter-btn" data-filter="data">Data &amp; Tooling</button>
+      </div>
+
+      <div class="systems-matrix reveal" id="systems-matrix">
+        <div class="system-cell" data-domain="backend">
+          <div class="system-cell-top"><span class="system-domain">Backend // Core</span></div>
+          <h3 class="system-name">Java &amp; Spring Boot</h3>
+          <p class="system-note">Enterprise REST services, middleware interceptors, and concurrent request handling.</p>
+        </div>
+        <div class="system-cell" data-domain="backend">
+          <div class="system-cell-top"><span class="system-domain">Backend // Security</span></div>
+          <h3 class="system-name">Spring Security &amp; JWT</h3>
+          <p class="system-note">Stateless authentication filters, role-based access control, and protected APIs.</p>
+        </div>
+        <div class="system-cell" data-domain="backend">
+          <div class="system-cell-top"><span class="system-domain">Backend // ORM</span></div>
+          <h3 class="system-name">Hibernate / JPA</h3>
+          <p class="system-note">Normalized entity modeling, fetch-join optimization, and transactional integrity.</p>
+        </div>
+        <div class="system-cell" data-domain="backend">
+          <div class="system-cell-top"><span class="system-domain">Backend // Web</span></div>
+          <h3 class="system-name">Ruby on Rails</h3>
+          <p class="system-note">Production commerce modules, catalog hierarchies, and multi-endpoint orchestration.</p>
+        </div>
+        <div class="system-cell" data-domain="frontend">
+          <div class="system-cell-top"><span class="system-domain">Frontend // UI</span></div>
+          <h3 class="system-name">React.js &amp; Angular 18</h3>
+          <p class="system-note">Component-driven architectures, reactive state flows, and telemetry dashboards.</p>
+        </div>
+        <div class="system-cell" data-domain="frontend">
+          <div class="system-cell-top"><span class="system-domain">Frontend // Language</span></div>
+          <h3 class="system-name">TypeScript &amp; ES6+</h3>
+          <p class="system-note">Type-safe client contracts, async orchestration, and DOM craft with jQuery.</p>
+        </div>
+        <div class="system-cell" data-domain="design">
+          <div class="system-cell-top"><span class="system-domain">Architecture</span></div>
+          <h3 class="system-name">HLD, LLD &amp; MVC</h3>
+          <p class="system-note">Layered service boundaries, RESTful contract design, and scalable schema modeling.</p>
+        </div>
+        <div class="system-cell" data-domain="data">
+          <div class="system-cell-top"><span class="system-domain">Databases</span></div>
+          <h3 class="system-name">PostgreSQL &amp; MySQL</h3>
+          <p class="system-note">Relational schema normalization, indexing strategies, and high-efficiency joins.</p>
+        </div>
+        <div class="system-cell" data-domain="data">
+          <div class="system-cell-top"><span class="system-domain">Quality &amp; Ops</span></div>
+          <h3 class="system-name">JUnit 5, Mockito &amp; Git</h3>
+          <p class="system-note">Unit &amp; integration testing, Maven builds, Postman load checks, and Git workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTOR 04: ORBIT LOG (EXPERIENCE & EDUCATION)
+         ================================================================ -->
+    <section id="orbit" class="sector" data-sector-name="SEC-04 // ORBIT LOG">
+      <div class="sector-header reveal">
+        <div>
+          <span class="sector-kicker">04 // Trajectory</span>
+          <h2 class="sector-title">Orbit Log</h2>
+        </div>
+        <p class="sector-meta">
+          Professional missions and academic foundations.
+        </p>
+      </div>
+
+      <div class="orbit-timeline">
+        <article class="orbit-item reveal">
+          <div>
+            <div class="orbit-period">Sep 2026 — Present</div>
+            <div class="orbit-place">Twirll · Embedded Business Solutions</div>
+          </div>
+          <div>
+            <h3 class="orbit-role">Product Engineer / Full Stack Developer</h3>
+            <p class="orbit-org">Ruby on Rails · jQuery · Multi-API Orchestration</p>
+            <ul class="orbit-bullets">
+              <li>Redesigned the Manage Modifier Module from the ground up, turning a confusing workflow into a self-serve experience across catalogs, items, and variants.</li>
+              <li>Built a centralized multi-level selection modal and synchronized update-settings pipeline to guarantee atomic assignment consistency.</li>
+              <li>Drove measurable increases in module adoption and positive merchant feedback.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="orbit-item reveal">
+          <div>
+            <div class="orbit-period">Jun 2025 — Jun 2026</div>
+            <div class="orbit-place">JSpiders · Noida</div>
+          </div>
+          <div>
+            <h3 class="orbit-role">Java Full Stack Developer Intern</h3>
+            <p class="orbit-org">Java · Spring Boot · Hibernate · PostgreSQL · React</p>
+            <ul class="orbit-bullets">
+              <li>Architected and shipped full-stack systems including RateCraft (concurrent API rate limiter) and FinGuard (minimum-settlement expense engine).</li>
+              <li>Mastered layered MVC architecture, thread-safe concurrency, JWT security, and SQL join optimization.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="orbit-item reveal">
+          <div>
+            <div class="orbit-period">2023 — 2025</div>
+            <div class="orbit-place">Lucknow, India</div>
+          </div>
+          <div>
+            <h3 class="orbit-role">Master of Computer Applications (MCA)</h3>
+            <p class="orbit-org">Dr. A.P.J. Abdul Kalam Technical University · CGPA: 8.29</p>
+            <ul class="orbit-bullets">
+              <li>Focused on distributed systems, database design, algorithms, and full-stack software engineering.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="orbit-item reveal">
+          <div>
+            <div class="orbit-period">2020 — 2023</div>
+            <div class="orbit-place">Varanasi, India</div>
+          </div>
+          <div>
+            <h3 class="orbit-role">Bachelor of Computer Applications (BCA)</h3>
+            <p class="orbit-org">Mahatma Gandhi Kashi Vidyapith · 74.08%</p>
+            <ul class="orbit-bullets">
+              <li>Built foundational mastery in object-oriented programming, data structures, and web technologies.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTOR 05: TRANSMIT (CONTACT)
+         ================================================================ -->
+    <section id="transmit" class="sector" data-sector-name="SEC-05 // TRANSMIT">
+      <div class="sector-header reveal">
+        <div>
+          <span class="sector-kicker">05 // Subspace Uplink</span>
+          <h2 class="sector-title">Initiate Transmission</h2>
+        </div>
+        <p class="sector-meta">
+          Open to high-impact engineering roles, architecture discussions, and product collaborations.
+        </p>
+      </div>
+
+      <div class="transmit-grid">
+        <div class="reveal">
+          <h3 class="transmit-headline">Let's build something resilient together.</h3>
+          <p class="transmit-sub">
+            Whether you're scaling a backend platform, shipping a complex product module, or looking for a
+            full-stack engineer who cares deeply about both architecture and craft — my frequency is open.
+          </p>
+
+          <div class="direct-channels">
+            <div class="channel-row">
+              <span class="channel-label">Email</span>
+              <span class="channel-value">
+                <a href="mailto:priyamsingh4501@gmail.com">priyamsingh4501@gmail.com</a>
+                <button type="button" class="copy-chip" data-copy="priyamsingh4501@gmail.com">Copy</button>
+              </span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-label">Phone</span>
+              <span class="channel-value">
+                <a href="tel:+919140814863">+91-9140814863</a>
+                <button type="button" class="copy-chip" data-copy="+91-9140814863">Copy</button>
+              </span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-label">GitHub</span>
+              <span class="channel-value">
+                <a href="https://github.com/priyam4501" target="_blank" rel="noopener noreferrer">github.com/priyam4501 ↗</a>
+              </span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-label">Base</span>
+              <span class="channel-value">New Ashok Nagar, New Delhi</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="transmit-form reveal" id="transmit-form" novalidate>
+          <div class="field-group">
+            <label for="sender-name" class="field-label">01 // Your Name</label>
+            <input type="text" id="sender-name" name="name" class="field-input" placeholder="e.g. Aarav Mehta" required />
+          </div>
+          <div class="field-group">
+            <label for="sender-email" class="field-label">02 // Return Frequency (Email)</label>
+            <input type="email" id="sender-email" name="email" class="field-input" placeholder="you@company.com" required />
+          </div>
+          <div class="field-group">
+            <label for="sender-message" class="field-label">03 // Transmission Payload</label>
+            <textarea id="sender-message" name="message" class="field-textarea" placeholder="Tell me about the system, role, or problem we're solving..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary magnetic" id="transmit-submit">
+            <span>Dispatch Signal</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2027 PRIYAM SINGH // DEV-VERSE</span>
+    <span>CRAFTED WITH PRECISION · NO TEMPLATES</span>
+  </footer>
+
+  <!-- Slide-Over Case Study Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="case-drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="sector-kicker" style="margin:0;" id="drawer-kicker">ARTIFACT // ARCHITECTURE</span>
+      <button type="button" class="drawer-close" id="drawer-close-btn">ESC // CLOSE</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Command Palette (⌘K / Ctrl+K) -->
+  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Dev-Verse Command Palette">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span class="cmd-prompt">&gt;_</span>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to sector, inspect artifact, or run command..." autocomplete="off" />
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/universe.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
