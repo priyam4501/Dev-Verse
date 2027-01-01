@@ -173,10 +173,17 @@ class DevVerseEngine {
 
       if (sx < -40 || sx > w + 40 || sy < -40 || sy > h + 40) continue;
 
+      const verse = document.documentElement.getAttribute('data-verse') || 'obsidian';
+      const pal = ({
+        obsidian: { ink: '244, 242, 237', accent: '255, 77, 28', warm: '255, 130, 75', ring: '212, 168, 83' },
+        nebula:   { ink: '242, 240, 255', accent: '168, 85, 247', warm: '34, 211, 238', ring: '34, 211, 238' },
+        solaris:  { ink: '248, 241, 231', accent: '245, 158, 11', warm: '255, 107, 53', ring: '255, 107, 53' }
+      })[verse] || { ink: '244, 242, 237', accent: '255, 77, 28', warm: '255, 130, 75', ring: '212, 168, 83' };
+
       const depthAlpha = Math.max(0, Math.min(1, 1 - s.z / 1450));
       const color = s.warm
-        ? `rgba(255, 130, 75, ${depthAlpha * 0.72})`
-        : `rgba(244, 242, 237, ${depthAlpha * 0.65})`;
+        ? `rgba(${pal.warm}, ${depthAlpha * 0.72})`
+        : `rgba(${pal.ink}, ${depthAlpha * 0.65})`;
 
       if (speed > 3.5) {
         ctx.strokeStyle = color;
@@ -216,6 +223,13 @@ class DevVerseEngine {
       };
     });
 
+    const verse = document.documentElement.getAttribute('data-verse') || 'obsidian';
+    const pal = ({
+      obsidian: { ink: '244, 242, 237', accent: '255, 77, 28', ring: '212, 168, 83' },
+      nebula:   { ink: '242, 240, 255', accent: '168, 85, 247', ring: '34, 211, 238' },
+      solaris:  { ink: '248, 241, 231', accent: '245, 158, 11', ring: '255, 107, 53' }
+    })[verse] || { ink: '244, 242, 237', accent: '255, 77, 28', ring: '212, 168, 83' };
+
     // Draw geodesic edges
     ctx.lineWidth = 1;
     for (const [i, j] of this.coreEdges) {
@@ -223,7 +237,7 @@ class DevVerseEngine {
       const b = projected[j];
       const avgZ = (a.z + b.z) * 0.5;
       const alpha = (0.12 + (avgZ + 1) * 0.16) * heroFade;
-      ctx.strokeStyle = `rgba(244, 242, 237, ${alpha})`;
+      ctx.strokeStyle = `rgba(${pal.ink}, ${alpha})`;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -234,8 +248,8 @@ class DevVerseEngine {
     for (const p of projected) {
       const alpha = (0.2 + (p.z + 1) * 0.35) * heroFade;
       ctx.fillStyle = p.z > 0.35
-        ? `rgba(255, 77, 28, ${alpha})`
-        : `rgba(244, 242, 237, ${alpha})`;
+        ? `rgba(${pal.accent}, ${alpha})`
+        : `rgba(${pal.ink}, ${alpha})`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.z > 0 ? 2.2 : 1.4, 0, Math.PI * 2);
       ctx.fill();
@@ -243,7 +257,7 @@ class DevVerseEngine {
 
     // Draw orbital ring & stack telemetry nodes
     ctx.save();
-    ctx.strokeStyle = `rgba(212, 168, 83, ${0.14 * heroFade})`;
+    ctx.strokeStyle = `rgba(${pal.ring}, ${(verse === 'glacier' ? 0.28 : 0.14) * heroFade})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.ellipse(astrolabeCenterX, astrolabeCenterY, radius * 1.55, radius * 0.52, -0.25, 0, Math.PI * 2);
@@ -263,12 +277,12 @@ class DevVerseEngine {
       const px = astrolabeCenterX + (nx * cosR - ny * sinR);
       const py = astrolabeCenterY + (nx * sinR + ny * cosR);
 
-      ctx.fillStyle = `rgba(255, 77, 28, ${0.75 * heroFade})`;
+      ctx.fillStyle = `rgba(${pal.accent}, ${0.75 * heroFade})`;
       ctx.beginPath();
       ctx.arc(px, py, 2.5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = `rgba(244, 242, 237, ${0.55 * heroFade})`;
+      ctx.fillStyle = `rgba(${pal.ink}, ${(verse === 'glacier' ? 0.68 : 0.55) * heroFade})`;
       ctx.fillText(node.label, px, py - 9);
     }
     ctx.restore();

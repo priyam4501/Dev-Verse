@@ -60,6 +60,10 @@
     </nav>
 
     <div class="hud-actions">
+      <button type="button" class="verse-btn" id="verse-toggle" title="Switch mode: Space / Dark / Light" aria-label="Switch mode: Space, Dark, or Light">
+        <span id="verse-icon" aria-hidden="true" style="display:inline-flex;align-items:center;"></span>
+        <span id="verse-label">SPACE</span>
+      </button>
       <button type="button" class="hud-warp-btn" id="warp-toggle" aria-pressed="false" title="Toggle Warp Velocity">
         WARP: STD
       </button>
@@ -199,7 +203,9 @@
               <span id="arch-filename">RateLimitInterceptor.java</span>
               <span>SPRING BOOT · THREAD-SAFE</span>
             </div>
-            <pre class="arch-code" id="arch-code-view"></pre>
+            <div class="arch-code-img-wrap" id="arch-code-view">
+              <img src="./assets/images/snippet-concurrency.svg" alt="RateLimitInterceptor.java code snippet" class="arch-code-img" />
+            </div>
           </div>
         </div>
       </div>
@@ -590,6 +596,7 @@
       <div class="cmd-input-wrap">
         <span class="cmd-prompt">&gt;_</span>
         <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to sector, inspect artifact, or run command..." autocomplete="off" />
+        <button type="button" class="cmd-close" id="cmd-close" aria-label="Close Command Palette">ESC ×</button>
       </div>
       <div class="cmd-list" id="cmd-list" role="listbox"></div>
     </div>

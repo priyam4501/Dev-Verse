@@ -26,29 +26,43 @@ function runAirlock() {
     'ORBITAL UPLINK READY.'
   ];
 
-  let progress = 0;
-  const interval = setInterval(() => {
-    progress += Math.floor(Math.random() * 16) + 9;
-    if (progress >= 100) {
-      progress = 100;
-      clearInterval(interval);
-      if (percentEl) percentEl.textContent = '100%';
-      if (barFill) barFill.style.width = '100%';
-      if (logEl) logEl.textContent = logs[3];
+  const duration = 1900; // ms — smooth and readable, without feeling slow
+  const startTime = performance.now();
+  let lastIdx = -1;
 
+  function tick(now) {
+    const elapsed = now - startTime;
+    const t = Math.min(elapsed / duration, 1);
+    // Gentle ease-in-out so the ramp feels deliberate like entering orbit
+    const eased = t < 0.5
+      ? 2 * t * t
+      : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const progress = Math.round(eased * 100);
+
+    if (percentEl) percentEl.textContent = `${String(progress).padStart(2, '0')}%`;
+    if (barFill) barFill.style.width = `${(eased * 100).toFixed(2)}%`;
+
+    const idx = t < 0.32 ? 0 : t < 0.64 ? 1 : t < 0.94 ? 2 : 3;
+    if (logEl && idx !== lastIdx) {
+      logEl.textContent = logs[idx];
+      lastIdx = idx;
+    }
+
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      // Brief pause at 100% so "ORBITAL UPLINK READY." registers
       setTimeout(() => {
         airlock.classList.add('is-done');
-        document.body.classList.add('is-ready');
-      }, 220);
-    } else {
-      if (percentEl) percentEl.textContent = `${String(progress).padStart(2, '0')}%`;
-      if (barFill) barFill.style.width = `${progress}%`;
-      if (logEl) {
-        const idx = progress < 35 ? 0 : progress < 70 ? 1 : 2;
-        logEl.textContent = logs[idx];
-      }
+        // Slight stagger before hero text animates in to prevent overlap
+        setTimeout(() => {
+          document.body.classList.add('is-ready');
+        }, 180);
+      }, 420);
     }
-  }, 65);
+  }
+
+  requestAnimationFrame(tick);
 }
 
 /* ==========================================================================
@@ -165,40 +179,18 @@ function initScrollTelemetry() {
 const ARCH_SNIPPETS = {
   concurrency: {
     filename: 'RateLimitInterceptor.java',
-    html: `<span class="cm">// Thread-safe quota validation before downstream execution</span>
-<span class="kw">public boolean</span> <span class="fn">preHandle</span>(HttpServletRequest req, HttpServletResponse res) {
-  QuotaBucket bucket = store.<span class="fn">computeIfAbsent</span>(clientId, QuotaBucket::new);
-  QuotaSnapshot snap = bucket.<span class="fn">tryConsume</span>();
-
-  res.<span class="fn">setHeader</span>(<span class="fn">"X-RateLimit-Remaining"</span>, snap.remaining());
-  res.<span class="fn">setHeader</span>(<span class="fn">"X-RateLimit-Reset"</span>, snap.resetEpoch());
-  <span class="kw">return</span> snap.allowed();
-}`
+    src: './assets/images/snippet-concurrency.svg',
+    alt: 'RateLimitInterceptor.java code snippet'
   },
   integrity: {
     filename: 'SettlementMinimizer.java',
-    html: `<span class="cm">// Reduces N group debts into minimum settlement transactions</span>
-<span class="kw">public</span> List&lt;Transaction&gt; <span class="fn">minimize</span>(Map&lt;Long, BigDecimal&gt; netBalances) {
-  PriorityQueue&lt;Node&gt; creditors = <span class="kw">new</span> PriorityQueue&lt;&gt;(maxHeap);
-  PriorityQueue&lt;Node&gt; debtors   = <span class="kw">new</span> PriorityQueue&lt;&gt;(minHeap);
-
-  <span class="kw">while</span> (!creditors.isEmpty() &amp;&amp; !debtors.isEmpty()) {
-    <span class="fn">settlePair</span>(creditors.poll(), debtors.poll()); <span class="cm">// O(N log N)</span>
-  }
-  <span class="kw">return</span> settlements;
-}`
+    src: './assets/images/snippet-integrity.svg',
+    alt: 'SettlementMinimizer.java code snippet'
   },
   craft: {
-    filename: 'modifier_sync_controller.rb',
-    html: `<span class="cm"># Atomic multi-tier assignment across catalogs, items &amp; variants</span>
-<span class="kw">def</span> <span class="fn">update_settings</span>
-  ActiveRecord::Base.<span class="fn">transaction</span> <span class="kw">do</span>
-    ModifierAssignment.<span class="fn">sync_catalogs!</span>(params[:catalog_ids])
-    ModifierAssignment.<span class="fn">sync_items!</span>(params[:item_ids])
-    ModifierAssignment.<span class="fn">sync_variants!</span>(params[:variant_ids])
-  <span class="kw">end</span>
-  render json: { status: <span class="fn">:synchronized</span> }
-<span class="kw">end</span>`
+    filename: 'SettingsController.java',
+    src: './assets/images/snippet-craft.svg',
+    alt: 'SettingsController.java code snippet'
   }
 };
 
@@ -212,7 +204,7 @@ function initArchSwitcher() {
     const data = ARCH_SNIPPETS[key];
     if (!data) return;
     if (fileEl) fileEl.textContent = data.filename;
-    codeEl.innerHTML = data.html;
+    codeEl.innerHTML = `<img src="${data.src}" alt="${data.alt}" class="arch-code-img" />`;
   };
 
   renderTab('concurrency');
@@ -397,16 +389,25 @@ function initCommandPalette() {
     });
   };
 
+  const closeBtn = document.getElementById('cmd-close');
+
   const openCmd = () => {
     modal.classList.add('is-open');
+    document.body.classList.add('is-modal-open');
     input.value = '';
     renderCommands();
-    setTimeout(() => input.focus(), 40);
+    const isDesktop = window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(max-width: 768px)').matches;
+    if (isDesktop) {
+      setTimeout(() => input.focus(), 40);
+    }
   };
 
   const closeCmd = () => {
     modal.classList.remove('is-open');
+    document.body.classList.remove('is-modal-open');
   };
+
+  closeBtn?.addEventListener('click', closeCmd);
 
   trigger?.addEventListener('click', openCmd);
   mobileBtn?.addEventListener('click', openCmd);
@@ -482,9 +483,49 @@ function initTransmissionAndCopy() {
 }
 
 /* ==========================================================================
+   8. DEV-VERSE MODE SWITCHER (SPACE / DARK / LIGHT)
+   ========================================================================== */
+const VERSES = ['space', 'dark', 'light'];
+
+const VERSE_ICONS = {
+  space: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/></svg>`,
+  dark:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+  light: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
+};
+
+function initVerseSwitcher() {
+  const btn = document.getElementById('verse-toggle');
+  const label = document.getElementById('verse-label');
+  const icon = document.getElementById('verse-icon');
+  const applyVerse = (verse) => {
+    const valid = VERSES.includes(verse) ? verse : 'space';
+    if (valid === 'space') {
+      document.documentElement.removeAttribute('data-verse');
+    } else {
+      document.documentElement.setAttribute('data-verse', valid);
+    }
+    if (label) label.textContent = valid.toUpperCase();
+    if (icon) icon.innerHTML = VERSE_ICONS[valid];
+    if (btn) btn.title = `Mode: ${valid.toUpperCase()} (click to switch)`;
+    try { localStorage.setItem('devverse-theme', valid); } catch {}
+  };
+
+  let saved = 'space';
+  try { saved = localStorage.getItem('devverse-theme') || 'space'; } catch {}
+  applyVerse(saved);
+
+  btn?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-verse') || 'space';
+    const next = VERSES[(VERSES.indexOf(current) + 1) % VERSES.length];
+    applyVerse(next);
+  });
+}
+
+/* ==========================================================================
    BOOT SEQUENCE
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
+  initVerseSwitcher();
   runAirlock();
   initCursorAndMagnetics();
   initScrollTelemetry();
